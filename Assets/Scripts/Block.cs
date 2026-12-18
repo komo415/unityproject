@@ -3,6 +3,7 @@ using TMPro;
 
 public class Block : MonoBehaviour
 {
+    public GameObject explosion;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -28,6 +29,7 @@ public class Block : MonoBehaviour
         score += 100;
         textui.GetComponent<TextMeshProUGUI>().text = score.ToString();
 
+        Instantiate(explosion, transform.position, Quaternion.identity);
         Destroy(this.gameObject);
     }
 }
